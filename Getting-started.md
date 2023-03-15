@@ -12,7 +12,7 @@ touch src/main.cpp
 
 build.borz:
 ```lua
-foo = CppProject.New("foo", BinType.ConsoleApp)
+foo = project("foo", Language.Cpp, BinType.ConsoleApp)
 foo.AddSourceGlob("src/**.cpp")
 ```
 
