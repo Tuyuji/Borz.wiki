@@ -1,5 +1,19 @@
 # Setting up a workspace
+You can choose to create workspaces [manualy](##manual) or using 
+the [init command](##using-templates).
 
+## Using templates
+>### ⚠ Warning: As of 2023 borz only has templates for C and C++.
+
+Open a terminal and go into your projects directory then run
+```bash
+borz init foo
+```
+Just awnsewer the questions and you will have a new folder called "foo" or what
+ever you used for the name. :+1: 
+
+
+## Manual 
 Create your workspace folder and make an initial build script.
 ```bash
 mkdir foo
