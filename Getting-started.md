@@ -1,5 +1,5 @@
 # Setting up a workspace
-You can choose to create workspaces [manualy](#manual) or using 
+You can choose to create workspaces [manually](#manual) or using 
 the [init command](#using-templates).
 
 ## Using templates
@@ -9,7 +9,7 @@ Open a terminal and go into your projects directory then run
 ```bash
 borz init foo
 ```
-Just awnsewer the questions and you will have a new folder called "foo" or what
+Just answer the questions and you will have a new folder called "foo" or what
 ever you used for the name. :+1: 
 
 
