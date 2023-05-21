@@ -30,5 +30,7 @@ int main() {
 Now run 
 ```bash
 borz compile
+#You can even do
+borz c
 ```
 
