@@ -1,6 +1,6 @@
 # Setting up a workspace
-You can choose to create workspaces [manualy](##manual) or using 
-the [init command](##using-templates).
+You can choose to create workspaces [manualy](#manual) or using 
+the [init command](#using-templates).
 
 ## Using templates
 >### ⚠ Warning: As of 2023 borz only has templates for C and C++.
