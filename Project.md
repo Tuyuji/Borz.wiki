@@ -32,6 +32,8 @@ prj.AddDep(otherProject)
 ```
 prj.StdVersion = "99"
 --The number for the version of C you want to use.
+--If it is no longer a number like using "gnu++17" 
+--then that will just be passed to the compiler.
 
 prj.UsePIC = false
 --Sets the use of PIC(position-independent code)
