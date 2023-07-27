@@ -179,8 +179,57 @@ pkg = pkgconf.query(name, required = true, version)
 ## util
 This class is just full of random utility functions.
 ```lua
+util.recursiveFixModifyTimes(dir)
+--This goes through the directory and updates everything recursively to the current time.
+--Useful when you extract some files from a zip and it has the wrong time.
 
+util.copydir(src, dest)
+--Copies a directory recursively.
+--Example:
+util.copydir("scripts", "bin/scripts")
+
+util.sleep(ms)
+--Sleeps for the given amount of milliseconds.
+
+util.runCmd(cmd, args)
+--Runs the given cmd with the given args.
+--Example:
+exitCode, output, error = util.runCmd("gcc", "--version")
+-- exitCode = 0
+-- output   = "gcc (GCC)......"
+-- error    = ""
+
+util.downloadFile(url, outputLocation)
+--This is a simple file downloader.
+--Example:
+success = util.downloadFile("someurl.com/file.txt", "bin/file.txt")
+-- success = true or false
+
+util.conf_add(keys, value)
+--Keys is an array of strings, value is a string.
+--WARNING: This is a temporary function and will be removed in the future when
+--the ako config is better integrated with lua.
+
+util.getResource(resourceType, url, extractTo)
+util.getResource(resourceType, url, extractTo, fileToCheck, folderToExtract)
+--Optional: fileToCheck, folderToExtract
+--resourceType: Archive just for now.
+--extractTo: Path to extract downloaded content to.
+--fileToCheck: If the given file exists then skip.
+--folderToExtract: Path in archive to copy from.
+--
+--This will download the given url and extract it to the given extractTo.
 ```
+The example for download file is pretty big so it gets its own section.
+```lua
+local url = "https://glad.dav1d.de/generated/notarealid/glad.zip"
+local binPath = path.getAbs("binaries")
+local gladExtractPath = path.combine(binPath, "glad")
+local validFile = path.combine(gladExtractPath, "src", "glad.c")
 
-
-
+success = util.getResource(ResourceType.Archive, url, gladExtractPath, validFile)
+if success then
+    util.recursiveFixModifyTimes(gladExtractPath)
+end
+-- success = true or false
+```
