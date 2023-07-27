@@ -64,6 +64,15 @@ dir.listDirs(dir)
 
 dir.listDirs()
 --This is just calling listDirs but giving it the path of your scripts current directory.
+
+dir.copy(src, dest)
+--Copies a directory recursively.
+--Example:
+dir.copy("scripts", "bin/scripts")
+
+dir.recursiveFixModifyTimes(dir)
+--This goes through the directory and updates everything recursively to the current time.
+--Useful when you extract some files from a zip and it has the wrong time.
 ```
 Heres the Microsoft docs on [Directory.Delete(string, bool)](https://learn.microsoft.com/en-us/dotnet/api/system.io.directory.delete?view=net-7.0#system-io-directory-delete(system-string-system-boolean))
 
@@ -179,15 +188,6 @@ pkg = pkgconf.query(name, required = true, version)
 ## util
 This class is just full of random utility functions.
 ```lua
-util.recursiveFixModifyTimes(dir)
---This goes through the directory and updates everything recursively to the current time.
---Useful when you extract some files from a zip and it has the wrong time.
-
-util.copydir(src, dest)
---Copies a directory recursively.
---Example:
-util.copydir("scripts", "bin/scripts")
-
 util.sleep(ms)
 --Sleeps for the given amount of milliseconds.
 
@@ -229,7 +229,7 @@ local validFile = path.combine(gladExtractPath, "src", "glad.c")
 
 success = util.getResource(ResourceType.Archive, url, gladExtractPath, validFile)
 if success then
-    util.recursiveFixModifyTimes(gladExtractPath)
+    dir.recursiveFixModifyTimes(gladExtractPath)
 end
 -- success = true or false
 ```
