@@ -6,6 +6,7 @@
 * [path](#path)
 * [ws](#ws)
 * [pkgconf](#pkgconf)
+* [util](#util)
 
 
 ## Global functions
@@ -172,4 +173,14 @@ If you want to just individually query for a package:
 pkg = pkgconf.query(name, required = true, version)
 --Like fromAko if required is set borz will quit safely else you will get nil if it couldn't be found.
 ```
+
+***
+
+## util
+This class is just full of random utility functions.
+```lua
+
+```
+
+
 
