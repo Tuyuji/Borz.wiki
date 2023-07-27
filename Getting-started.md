@@ -15,6 +15,8 @@ ever you used for the name. :+1:
 
 ## Manual 
 Create your workspace folder and make an initial build script.
+
+FYI, your build script can be called 'build.borz' or 'borz.lua'.
 ```bash
 mkdir foo
 cd foo
