@@ -14,8 +14,12 @@
 doborz(path)
 --directory location that has a build.borz inside or just pointing to a lua file.
 
+project(name, language, binType, tags)
 project(name, language, binType)
 --Returns the correct project for the given language with the name and binType setup.
+--tags is an array of strings.
+--Example:
+project("MyPlugin", Language.C, BinType.SharedObj, {"plugin"})
 
 createPkgDep(libraryPaths, libraryNames, includePaths, defines, needsRPath)
 --Returns a PkgDep filled out with the given tables
@@ -118,10 +122,13 @@ path.getAbs(path)
 ***
 
 ## ws
-These are common workspace settings
+Workspace contains the projects and some extra settings.
 ```lua
 ws.Name = "Workspace"
 ws.Configs = {"debug", "release"}
+
+ws.GetSortedProjectList()
+--This will return an array of projects on success sorted by dependencies.
 ```
 
 ***

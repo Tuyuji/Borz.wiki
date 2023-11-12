@@ -24,6 +24,10 @@ prj.AddDep(otherProject)
 --Makes prj dependent on otherProject, how this is used is up to builds and or compilers.
 --Usually works how you would expect.
 --If otherProject was already added then it will just return.
+
+prj.HasTag(tag)
+--Checks if the project has the given tag.
+end 
 ```
 
 ***
