@@ -3,7 +3,7 @@ You can choose to create workspaces [manually](#manual) or using
 the [init command](#using-templates).
 
 ## Using templates
->### ⚠ Warning: As of 2023 borz only has templates for C and C++.
+>### ⚠ Warning: As of 2025 borz only has templates for C and C++.
 
 Open a terminal and go into your projects directory then run
 ```bash
@@ -16,7 +16,7 @@ ever you used for the name. :+1:
 ## Manual 
 Create your workspace folder and make an initial build script.
 
-FYI, your build script can be called 'build.borz' or 'borz.lua'.
+Your build script can be called 'build.borz' or 'borz.lua'.
 ```bash
 mkdir foo
 cd foo
@@ -28,7 +28,7 @@ touch src/main.cpp
 
 build.borz:
 ```lua
-foo = project("foo", Language.Cpp, BinType.ConsoleApp)
+foo = ws.new_project("foo", Language.Cpp, BinType.ConsoleApp)
 foo.AddSourceGlob("src/**.cpp")
 ```
 

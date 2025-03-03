@@ -1,8 +1,10 @@
 # Workspace
-Borz keeps every project created in its workspace, these get used for generators or builders depending on the user's wants.
+A workspace is a collection of projects with additional information.
+By default, when you invoke the Borz CLI, you will get a `ws` object that you can use to add or create projects.
 
 # Generators
-Pretty self-explanatory if you know other build tools but these will take your workspace and convert it to some other format like CMake or sln.
+Generators take your workspace and convert it to another format, such as CMake or sln.
 
 # Builders
-These take your project and turn them into the end product if it's C/Cpp it will compile your source files into objects and then link them together.
+Builders take your project and turn it into the end product.
+For C/C++, they compile your source files into objects and then link them together.

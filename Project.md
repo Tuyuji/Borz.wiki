@@ -1,24 +1,24 @@
 ## Project
 
 ```lua
-prj.ProjectDirectory = ""
---Absolute directory to where the project is
-
 prj.Name = ""
 --A friendly name, this is from the 1st argument in project
 
 prj.Type = BinType.ConsoleApp
+
+prj.Directory = ""
+--Absolute directory to where the project is
+
 prj.Language = Language.C
 
 prj.OutputDirectory = ""
 --Absolute directory to where this projects final binaries should go
 
-prj.IntermediateDirectory = ""
---Absolute directory to the intermediate files for this project.
+prj.Tags = {"Plugin", "Editor"}
+--An array of strings, for your own purposes.
 
-prj.FinishedCompiled = function() then end
---A callback when the builder finished compiling your project.
---Currently unknown what happens for uncompiled languages.
+prj.License = "MIT"
+--The license for this project.
 
 prj.AddDep(otherProject)
 --Makes prj dependent on otherProject, how this is used is up to builds and or compilers.
@@ -34,11 +34,6 @@ end
 
 ## CProject : Project
 ```
-prj.StdVersion = "99"
---The number for the version of C you want to use.
---If it is no longer a number like using "gnu++17" 
---then that will just be passed to the compiler.
-
 prj.UsePIC = false
 --Sets the use of PIC(position-independent code)
 --Only works if your a library.
@@ -51,23 +46,66 @@ prj.PchHeader = ""
 --Locations to your projects PCH files.
 --By setting these the builder will compile using them.
 
-prj.AddSourceGlob(match)
+prj.StaticStdLib = false
+--If the standard library should be staticly linked.
+
+prj.GenerateRPaths = true
+--If rpaths should be used when linking the project.
+--If disabled then any rpaths from the dependencies will be ignored.
+
+prj.StdVersion = "c11"
+--The number for the version of C you want to use.
+--If it is no longer a number like using "gnu++17" 
+--then that will just be passed to the compiler.
+
+prj.pubInclude(path)
+--Adds a public include path to the project.
+--Calls AddIncludePath
+
+prj.privInclude(path)
+--Adds a private include path to the project.
+--Calls AddIncludePath
+
+prj.source(path)
+--Path can be either a string or an array of strings.
+--Adds a source file(s) to the project.
+--Calls AddSourceFile
+
+prj.sourceGlob(match)
+--match can be either a string or an array of strings.
 --Example matches: 
 --  src/**.c  --Any c file in src, recursive
 --  src/**    --Any file in src, recursive
 --  src/*.c   --Any file in src.
+--Calls AddSourceGlob
 
-prj.AddSourceFile(path)
-prj.AddSourceFiles(paths)
+prj.dep(depTable)
+--Example: prj.dep {{sdl, true}, {vulkan, false}}
+--First is the dependency, second is if it should be public or not.
+--Calls AddDep
 
-prj.AddIncludePath(path, isPublic = true)
---Look at AddDep for info about isPublic
+prj.pubDep(dep)
+--dep can be either a string or an array of strings.
+--Calls AddDep(dep, true)
 
-prj.AddIncludePaths(pathsArray, isPublic)
---Look at AddDep for info about isPublic
+prj.privDep(dep)
+--Look at pubDep for info, its the same but with isPublic set to false.
 
-prj.AddDefine(name, value = nil)
---value isn't required.
+prj.define(def)
+--def can be either a string or an array of strings.
+--Calls AddDefine
+--Example: prj.define("DEBUG")
+--         prj.define("IS_DEBUG=YES")
+--         prj.define({"DEBUG", "IS_DEBUG=YES"})
+
+prj.libPath(path)
+--path can be either a string or an array of strings.
+--Adds a library path to the project.
+--Calls AddLibraryPath
+
+prj.links(libs)
+--libs can be either a string or an array of strings.
+--Calls AddLink
 
 prj.AddDep(pkgDep, isPublic)
 --Makes prj dependent on pkgDep.
